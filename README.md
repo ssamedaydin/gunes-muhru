@@ -1,4 +1,4 @@
-# Güneş Mührü
+# ARKHAZAR
 
 Tarayıcıda oynanan, kart görünümlü Türkçe rol yapma oyunu.
 
