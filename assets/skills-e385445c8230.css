@@ -1,0 +1,42 @@
+/* İkinci hamleyi kilit gibi karartmadan, kalan süreyi kenarda göster. */
+.battle .deck.combat-deck .moon-next {
+  --moon: #d69aff;
+  --aura: var(--moon);
+  --halo: #ac52ff9e;
+}
+.battle .deck.combat-deck .moon-next[data-slot="2"] { --moon: #ffd277; --halo: #ff822997; }
+.battle .deck.combat-deck .ash-next[data-slot="1"] { --moon: #ff9871; --halo: #ff432fb0; }
+.battle .deck.combat-deck .ash-next[data-slot="5"] { --moon: #c3a6ff; --halo: #855bffc4; }
+.battle .deck.combat-deck .grace-next[data-slot="5"] { --moon: #96ffae; --halo: #2fe775b3; }
+.battle .deck.combat-deck .moon-next.ready {
+  box-shadow: 0 0 0 1px #110a12, 0 0 0 2px var(--moon), 0 0 13px 2px var(--halo);
+}
+.battle .deck.combat-deck .moon-next > .cool {
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  width: auto;
+  height: auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--moon) var(--remaining), #130e21bf 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
+}
+.battle .moon-left {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  z-index: 3;
+  min-width: 17px;
+  padding: 0 2px;
+  color: #fff6dc;
+  font: 700 13px/15px sans-serif;
+  text-align: center;
+  background: #100d18;
+  border: 1px solid var(--moon);
+  border-radius: 10px;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .battle .moon-next.ready img { animation: moon-ready .65s ease-out; }
+  @keyframes moon-ready { from { filter: brightness(2.15); } }
+}
