@@ -1,0 +1,9 @@
+.estate-gather-dock{width:min(282px,calc(100% - 16px));padding:6px}
+@media (pointer: coarse), (max-height: 560px), (max-width: 600px){
+.estate-gather-dock{width:min(218px,calc(100% - 16px));padding:5px 6px}
+.estate-gather-head b img{width:18px;height:18px}
+.estate-gather-dock .gather-tool-status{margin:1px 0;padding-block:1px}
+.estate-gather-dock .gather-tool-status .estate-progress{width:35px}
+.estate-gather-picker{margin:2px 0}
+.estate-gather-buttons button{padding-inline:4px}
+}
