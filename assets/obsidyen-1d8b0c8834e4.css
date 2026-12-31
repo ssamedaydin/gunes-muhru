@@ -1,0 +1,46 @@
+@media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-height: 560px) {
+  .estate-gather-dock { width: min(188px, 100% - 16px); padding: 3px 4px; }
+  .estate-gather-dock .gather-hint { display: none; }
+  .estate-gather-head b { gap: 3px; font-size: 11px; }
+  .estate-gather-dock .gather-tool-status { font-size: 10px; margin: 0; }
+  .estate-gather-dock .gather-tool-status img { width: 18px; height: 18px; }
+  .estate-gather-skills { gap: 2px; }
+  .estate-gather-skills button { padding: 2px 0; }
+  .estate-gather-skills img { width: 18px; height: 18px; }
+  .estate-gather-skills span { font-size: 8px; }
+  .estate-gather-dock .estate-gather-trigger { font-size: 11px; padding-inline: 4px; }
+  .estate-gather-buttons, .estate-gather-active { margin: 2px 0 0; }
+  .estate-gather-buttons button { font-size: 11px; padding-inline: 1px; }
+}
+
+.profession-card,.profession-tool button {user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.profession-card img,.profession-tool-icon img {pointer-events:none}
+.profession-tool {position:relative}
+.profession-tool-icon::after {content:'';position:absolute;inset:0;cursor:help}
+.profession-tool-body button {position:relative;z-index:1}
+
+button.item-info.material-cost {
+  display:inline-flex;align-items:center;gap:4px;min-height:32px;
+  max-width:100%;font:inherit;cursor:pointer;touch-action:manipulation;
+}
+button.material-cost img {width:19px;height:19px;object-fit:contain}
+button.material-cost::after {
+  content:'i';font:italic 700 11px/13px Georgia;text-align:center;
+  width:13px;height:13px;flex:none;border:1px solid #a28455;border-radius:50%;color:#ffda8f;
+}
+.tool-cost button.material-cost.estate-short {color:#ef9a83;border-color:#61362a}
+
+/* Keep the icon, label and quantity within the same tap target. */
+:is(.order-material,.research-cost-row,.pm-inventory>div,.pm-item,.pm-resource,.legend-price>div) {
+  position:relative;
+}
+:is(.order-material,.research-cost-row,.pm-inventory>div,.pm-item,.pm-resource,.legend-price>div) button.item-info::before {
+  content:'';position:absolute;inset:0;z-index:1;cursor:pointer;
+}
+
+.estate-cost button.item-info.material-cost,.tool-cost button.item-info.material-cost {
+ display:flex;gap:4px;min-height:32px;font:inherit;border-radius:2px;padding:3px 5px;width:auto;height:auto;
+ background:#0d0b08;border:1px solid #453321;color:#c8bd9c
+}
+.estate-cost button.item-info.material-cost.estate-short,.tool-cost button.item-info.material-cost.estate-short {color:#ef9a83;border-color:#61362a}
+.valley-sheet {scroll-padding-block-start:56px}
