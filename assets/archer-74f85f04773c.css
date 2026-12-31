@@ -1,0 +1,3 @@
+.battle .deck.combat-deck .bow-next { --moon: #a7ffcf; --halo: #2cdb8dc4; }
+.battle .deck.combat-deck .bow-next[data-slot="1"] { --moon: #c4f5ff; --halo: #38afffe3; }
+.battle .deck.combat-deck .bow-next[data-slot="5"] { --moon: #ffe497; --halo: #ffb83abd; }
