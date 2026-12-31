@@ -1,0 +1,26 @@
+.battle .deck > button.cell.loot-sweep {
+  --x:113;--y:109;--cx:44;--cy:222;--diameter:48;
+  display:grid;place-items:center;border-radius:50%;touch-action:none;
+  background:linear-gradient(#ffe59d,#8a521b 70%,#ffce7c);
+}
+.battle .deck > button.cell.loot-sweep::before{background:radial-gradient(#0d8275,#011d22 75%)}
+.battle .deck > button.cell.loot-sweep img:not(.loading){width:calc(100% - 5px);height:calc(100% - 5px);border-radius:50%;object-fit:cover;margin:0}
+.battle .deck > button.cell.loot-sweep:enabled{box-shadow:0 0 0 1px #211409,0 0 8px #35ffce80}
+.deck .loot-sweep:disabled{opacity:.58;filter:saturate(.55)}
+.deck .loot-sweep b{position:absolute;z-index:2;bottom:-4px;right:-5px;min-width:18px;padding:0 3px;border-radius:12px;background:#ffcf70;color:#351803;font:700 14px/18px var(--body);pointer-events:none}
+
+/* Keep the stick's input surface and centre intact. */
+@media (pointer:coarse), (hover:none) {
+  .battle .stick > :is(svg,i){scale:.874}
+  .battle .deck {
+    transform-origin:bottom right;
+    transform:scale(.874);
+  }
+  /* Extend the invisible rim so a tap at the old radius still lands. */
+  .battle .deck.combat-deck > button::before {
+    inset:-7.21%;
+    border:calc(2px + .0721 * var(--size)) solid transparent;
+    background-clip:padding-box;
+    pointer-events:auto;
+  }
+}
