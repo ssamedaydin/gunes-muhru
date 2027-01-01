@@ -1,0 +1,51 @@
+.doll > .hero-portrait {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-portrait canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero-portrait canvas[data-ready] + .figure { display: none; }
+
+.inspect-sheet > .hero-portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  height: clamp(170px, 28dvh, 280px);
+  border: 1px solid #603715;
+  box-shadow: inset 0 0 0 2px #2b160d, inset 0 0 0 3px #b18042, 0 1px 0 #fff4cb;
+  background: radial-gradient(ellipse at 50% 88%, #85573166, transparent 50%),
+              radial-gradient(ellipse, #59402c, #251918 66%, #100c0c);
+}
+.inspect-sheet .hero-portrait::before, .inspect-sheet .hero-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 66%;
+  aspect-ratio: 1;
+  border: 1px solid #f1bf6633;
+  z-index: -1;
+}
+.inspect-sheet .hero-portrait::after { transform: rotate(45deg); }
+.inspect-sheet canvas { position: absolute; inset: 0; }
+.inspect-sheet .figure { max-width: 100%; object-fit: contain; }
+.inspect-actions { display: grid; min-width: 0; align-content: center; gap: 12px; }
+.inspect-actions .sheet-head > div { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 570px) {
+  .sheet.inspect-sheet {
+    width: min(calc(100vw - 16px), 740px);
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .inspect-sheet > .hero-portrait { height: auto; min-height: clamp(180px, 50dvh, 300px); }
+}
+@media (max-height: 480px) {
+  .sheet.inspect-sheet { padding-block: 10px max(10px, env(safe-area-inset-bottom)); }
+  .inspect-actions { gap: 6px; }
+}
