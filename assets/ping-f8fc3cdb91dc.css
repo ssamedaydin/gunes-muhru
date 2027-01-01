@@ -1,0 +1,44 @@
+.canvas > .battle-ping {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  left: 5px;
+  bottom: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  min-width: 63px;
+  padding: 0 4px;
+  font: 700 12px/17px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: #100e0cdb;
+  border: 1px solid #e9bd727d;
+  border-radius: 4px;
+  color: #b8f6d2;
+  text-shadow: 0 1px 2px #000;
+}
+.canvas > .battle-ping::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(0 100%,0 67%,22% 67%,22% 100%,39% 100%,39% 34%,61% 34%,61% 100%,78% 100%,78% 0,100% 0,100% 100%);
+}
+.canvas > .battle-ping[data-signal="none"] { color: #d6cfc2; }
+.canvas > .battle-ping[data-signal="fair"] { color: #ffd480; }
+.canvas > .battle-ping[data-signal="slow"] { color: #ff9a8d; }
+.canvas:has(> .battle-fps) > .battle-ping { left: 68px; }
+.yatay .canvas > .battle-ping { bottom: calc(3px + env(safe-area-inset-bottom, 0px)); }
+@media (pointer: fine) and (min-width: 1000px) {
+  .yatay .canvas > .battle-ping { left: 10px; bottom: 9px; font-size: 13px; line-height: 20px; min-width: 69px; }
+  .yatay .canvas:has(> .battle-fps) > .battle-ping { left: 79px; }
+}
+@media (max-width: 369px) {
+  body:not(.yatay) .canvas > .battle-ping {
+    left: 3px; bottom: 1px; min-width: 55px; font-size: 11px; line-height: 14px; gap: 3px;
+  }
+  body:not(.yatay) .canvas:has(> .battle-fps) > .battle-ping { left: 59px; }
+}
