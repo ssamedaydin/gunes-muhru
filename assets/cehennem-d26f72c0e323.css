@@ -1,0 +1,23 @@
+.gate.wide.dungeons-gate > img { right: 6%; height: 99%; max-width: 54% }
+.inferno-dialog.sheet { max-height: 88dvh; overflow: auto; }
+.inferno-dialog .btn.wide { margin-top: 8px; }
+.inferno-rooms { display: grid; gap: 5px; max-height: 42dvh; overflow: auto; margin: 8px 0; }
+.inferno-rooms .btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inferno-rooms small { opacity: .84; font-size: .85em; }
+.inferno-game .field > .enter { max-width: min(84%, 380px); }
+.inferno-game .zone-bar > button:first-child { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.inferno-game .zone-bar > .out { white-space: nowrap; }
+.inferno-game .zone-bar .boss { min-width: 0; }
+.inferno-game .zone-bar .boss > span { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+@media(max-width: 620px) {
+  .inferno-game .zone-bar > .wave { display: none; }
+  .inferno-game .zone-bar > .out { padding-inline: 6px; font-size: 12px; }
+  .inferno-game .zone-bar > button:first-child { font-size: 13px; padding-inline: 7px; }
+  .inferno-game .tasks .quest { min-width: 0; padding-inline: 5px; gap: 4px; }
+  .inferno-game .tasks .quest b { font-size: 12px; }
+  .inferno-game .tasks .quest span { font-size: 13px; }
+}
+@media(max-width: 370px) {
+  .inferno-game .tasks .quest > img { display: none; }
+  .inferno-game .zone-bar .mode button { padding-inline: 4px; font-size: 12px; }
+}
