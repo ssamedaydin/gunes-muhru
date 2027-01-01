@@ -1,0 +1,28 @@
+.canvas > .battle-fps {
+  position: absolute;
+  left: 5px;
+  bottom: 3px;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  width: 60px;
+  text-align: center;
+  font: 700 12px/17px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .2px;
+  color: #b8f6d2;
+  background: #100e0cdb;
+  border: 1px solid #e9bd727d;
+  border-radius: 4px;
+  text-shadow: 0 1px 2px #000;
+}
+.yatay .canvas > .battle-fps { bottom: calc(3px + env(safe-area-inset-bottom, 0px)); }
+@media (pointer: fine) and (min-width: 1000px) {
+  .yatay .canvas > .battle-fps { left: 10px; bottom: 9px; font-size: 13px; line-height: 20px; width: 66px; }
+}
+@media (max-width: 369px) {
+  body:not(.yatay) .canvas > .battle-fps {
+    left: 3px; bottom: 1px; width: 53px; font-size: 11px; line-height: 14px;
+  }
+}
