@@ -1,0 +1,112 @@
+.gate.wide.dungeons-gate > img { right: 6%; height: 99%; max-width: 54% }
+.inferno-dialog.sheet { max-height: 88dvh; overflow: auto; }
+.inferno-dialog .btn.wide { margin-top: 8px; }
+.inferno-rooms { display: grid; gap: 5px; max-height: 42dvh; overflow: auto; margin: 8px 0; }
+.inferno-rooms .btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.inferno-rooms small { opacity: .84; font-size: .85em; }
+.inferno-game .field > .enter { max-width: min(84%, 380px); }
+.inferno-game .zone-bar > button:first-child { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.inferno-game .zone-bar > .out { white-space: nowrap; }
+.inferno-game .zone-bar .boss { min-width: 0; }
+.inferno-game .zone-bar .boss > span { text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+@media(max-width: 620px) {
+  .inferno-game .zone-bar > .wave { display: none; }
+  .inferno-game .zone-bar > .out { padding-inline: 6px; font-size: 12px; }
+  .inferno-game .zone-bar > button:first-child { font-size: 13px; padding-inline: 7px; }
+  .inferno-game .tasks .quest { min-width: 0; padding-inline: 5px; gap: 4px; }
+  .inferno-game .tasks .quest b { font-size: 12px; }
+  .inferno-game .tasks .quest span { font-size: 13px; }
+}
+@media(max-width: 370px) {
+  .inferno-game .tasks .quest > img { display: none; }
+  .inferno-game .zone-bar .mode button { padding-inline: 4px; font-size: 12px; }
+}
+
+.raid-lobby{background:linear-gradient(90deg,#0b0403d9,#180b04a6),url(../inferno/depth8.webp) center/cover;display:flex;align-items:safe center;justify-content:center;overflow:auto;padding:18px;min-height:0;flex:1;position:relative}
+.raid-card{background:#1b100bf7;border:1px solid #b1824b;box-shadow:0 0 0 3px #130b07,0 0 0 4px #795129,0 16px 80px #000c;color:#fae8cb;width:min(536px,100%);margin:auto}
+.raid-card header{padding:30px 22px 22px;background:linear-gradient(90deg,#180a06f2,#2a0e0185 52%,transparent 86%),url(../inferno/gate.webp) center 42%/cover;border-bottom:1px solid #926a39}
+.raid-card header small{letter-spacing:.16em;color:#e6bb77;font-weight:bold}
+.raid-card h2{font-size:clamp(24px,5vw,36px);margin:4px 0;color:#ffe29d;line-height:1.12;text-shadow:0 2px 3px black}
+.raid-card article{padding:14px 20px 18px}
+.raid-card p{font-size:15px;margin:6px 0 10px;color:#dfcbae}
+.raid-card header p{margin-bottom:0;color:#ffebd1}
+.raid-card h3{margin:0 0 10px;font-size:19px;display:flex;align-items:center;justify-content:space-between;color:#ffda99}
+.raid-card h3 span{font-size:14px}
+.raid-card ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;margin:0 0 14px}
+.raid-card li{padding:7px 6px;display:flex;align-items:center;gap:7px;background:linear-gradient(120deg,#392319,#190e08);border:1px solid #654627}
+.raid-card .portrait{width:34px;height:34px;flex:none}
+.raid-card li div{flex:1;min-width:0}
+.raid-card li div>*{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.raid-card li small{font-size:12px;color:#d7b690}
+.raid-card .lit{color:#c7da86}
+.raid-options{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.raid-options .btn{flex:auto}
+.raid-team{position:absolute;top:56px;right:9px;display:grid;gap:3px;min-width:94px;font-size:13px;pointer-events:none;color:#ffe6b0;text-shadow:0 1px 2px #000}
+.raid-team>div{position:relative;background:#120b09cd;border:1px solid #906736;padding:1px 6px 5px}
+.raid-team i{position:absolute;bottom:0;left:0;height:4px;background:linear-gradient(#bfe985,#41761d)}
+.raid-team b{color:#e87d49;float:right}
+.raid-alert,.raid-wait{position:absolute;left:50%;transform:translateX(-50%);text-align:center;color:#ffdf96;text-shadow:0 2px 2px #130702}
+.raid-alert{top:9%;font-size:17px;background:linear-gradient(90deg,transparent,#140706e6 12%,#140706e6 88%,transparent);padding:4px 22px;font-weight:bold;pointer-events:none;max-width:75%;white-space:nowrap}
+.raid-alert.danger{color:#ffdb9d;background:linear-gradient(90deg,transparent,#841904f2 22%,#841904f2 78%,transparent)}
+.raid-wait{z-index:12;top:36%;width:min(340px,86%);padding:16px;background:#1c0f08f5;border:1px solid #ca9651;box-shadow:0 4px 25px #000;display:grid;gap:6px}
+.raid-wait b{font-size:21px}
+.raid-wait small{color:#f1dbba}
+.raid-field .field:has(.raid-wait) .fallen{display:none}
+.raid-field .stick{clip-path:circle(50%)}
+.raid-field .tasks div.quest{cursor:default;color:#e8d5b4}
+.raid-field .raid-guide{color:#ffd676}
+.inferno-rooms .raid-visited{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:6px 9px;border-bottom:1px solid #674726;font-size:15px;color:#edd3ab}
+.raid-visited.here{background:#6b431c;color:#fff2c8}
+.raid-visited small{opacity:.83}
+@media(max-width:630px){
+ .raid-card article{padding:12px}.raid-card li{flex-wrap:wrap;gap:4px}.raid-card li>small{width:100%;text-align:center}
+ .raid-card .portrait{height:28px;width:28px}.raid-card p{font-size:14px}.raid-team{font-size:11px;min-width:62px;top:45px;right:6px}
+ .raid-team>div{max-width:85px;overflow:hidden;white-space:nowrap}
+ .raid-alert{font-size:14px;white-space:normal;top:5px;max-width:57%;padding:3px 12px}
+}
+.raid-card .wide{width:100%}
+.raid-card .trial-boss{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px 0 10px}
+.trial-boss button{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;background:linear-gradient(#3f2417,#1a0a04);border:1px solid #83532d;color:#ffe2a5;font:inherit;font-size:14px;font-weight:bold;padding:6px 2px}
+.trial-boss button:hover,.trial-boss button:focus-visible{border-color:#f0c278;background:linear-gradient(#673614,#361309)}
+.trial-boss img{height:clamp(42px,8dvh,78px);max-width:96%;object-fit:contain;filter:drop-shadow(0 3px 4px #0008)}
+.raid-card summary{color:#f0c478;text-align:center;cursor:pointer;margin:10px 0 10px}
+.trial-panel.raid-card{width:min(620px,96%);max-height:91dvh;overflow:auto;margin:auto}
+.trial-select{padding:18px}
+.trial-select h3{font-size:24px;margin-bottom:5px}
+.trial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:14px 0}
+.trial-grid button{position:relative;display:flex;align-items:center;gap:9px;min-height:55px;padding:7px 8px;text-align:left;overflow:hidden;cursor:pointer;border:1px solid #936036;background:linear-gradient(95deg,#170804ef 15%,#1a0808b3 66%,#37090040),var(--view) center 52%/cover;color:#ffe2af;text-shadow:1px 2px 3px #000;font:inherit}
+.trial-grid button:hover,.trial-grid button:focus-visible{border-color:#ffd37b;box-shadow:inset 0 0 24px #ad520b61}
+.trial-grid button small{color:#ffbc67;font-size:15px;min-width:16px}
+.trial-grid button b{line-height:1.05;font-size:16px}
+.trial-grid button img{height:48px;margin:-6px -4px -6px auto;object-fit:contain;max-width:24%}
+@media(max-width:560px){.trial-select{padding:11px}.trial-grid button{padding:4px;gap:3px}.trial-grid button b{font-size:14px}.trial-grid button img{display:none}}
+
+.raid-lobby .raid-card{width:min(572px,100%)}
+.raid-crew>li{min-height:52px;min-width:0}
+.raid-crew>li[data-helper]{border-color:#987446;background:linear-gradient(110deg,#432819,#20130a)}
+.raid-crew .raid-vacant{background:#130c0866;border:1px dashed #68492d;color:#ae8963}
+.raid-crew .raid-vacant span{width:34px;text-align:center;font-size:21px}
+.raid-crew .raid-vacant small{color:#b69a79}
+.raid-crew .raid-remove{flex:none;cursor:pointer;font-size:24px;line-height:1;color:#e1b37e;background:transparent;border:none;padding:5px;width:32px;height:34px}
+.raid-crew .raid-remove:hover,.raid-crew .raid-remove:focus-visible{color:#fff2bb;background:#8e392b66}
+.raid-recruit{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.raid-recruit .btn{padding-inline:4px}
+.raid-card .raid-advice{color:#e5be81;margin-top:10px}
+@media(min-width:561px) and (max-height:820px){
+ .raid-lobby .raid-card header{padding-block:18px 14px}
+ .raid-lobby .raid-card article{padding-block:12px}
+}
+@media(max-width:560px),(max-height:740px){
+ .raid-lobby .raid-card header{padding:14px 12px 10px}
+ .raid-lobby .raid-card article{padding:10px 12px}
+ .raid-crew>li{min-height:45px;padding:4px;gap:4px}
+ .raid-crew .raid-remove{padding:0;width:26px;height:36px}
+ .raid-crew>li b{font-size:14px}
+ .raid-crew .raid-vacant span{width:28px}
+ .raid-lobby .raid-recruit .btn{font-size:14px;min-height:40px}
+}
+@media(max-width:369px){
+ .raid-lobby{padding:9px}
+ .raid-card .raid-crew .portrait{width:24px;height:24px}
+ .raid-crew li small{font-size:11px}
+}
