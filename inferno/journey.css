@@ -1,0 +1,67 @@
+/* The quest strip is also a touch target. Keep the middle of the playfield unobstructed. */
+.brand{letter-spacing:2.7px}.brand b{font-size:.95em}
+#map{width:auto;border-radius:23px;display:flex;gap:8px;padding:0 14px;color:#ffdfa6;font-size:17px}
+#map kbd{font-size:10px;height:18px;line-height:16px;margin-left:1px}
+#map svg{width:19px}
+#quest{position:absolute;bottom:calc(var(--base) + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100% - 400px);padding:8px 18px 9px;background:linear-gradient(#24160dea,#0c0807ed);border:1px solid #a37944;box-shadow:inset 0 0 0 3px #07040280,inset 0 0 0 4px #9a6a383b,0 3px 12px #000;white-space:nowrap;text-align:left}
+#quest:before,#quest:after{content:"";position:absolute;top:calc(50% - 4px);left:-5px;width:6px;height:6px;background:#5c3013;border:1px solid #f0c382;transform:rotate(45deg)}
+#quest:after{left:auto;right:-5px}
+#quest strong{display:block;font:700 22px/1.05 grenze,serif;text-shadow:0 1px 3px black}
+#quest small{font:700 10px Georgia;letter-spacing:2px;color:#e7b573;display:block;margin:2px 0 3px}
+#quest kbd{font-size:13px;min-width:25px;line-height:23px}
+#seal-count{display:flex;gap:6px;align-items:center;margin:4px 4px 2px 1px}
+#seal-count i{display:block;width:10px;height:10px;transform:rotate(45deg);border:1px solid #b18a58;box-shadow:0 0 0 2px #100804,inset 0 0 0 1px #180e0c;background:#493324}
+#seal-count i.on{background:linear-gradient(135deg,#fffed0,#ffaa19 50%,#912001);box-shadow:0 0 7px #f27b13;border-color:#ffe1a0}
+#quest.enroute{border-color:#fac071;background:linear-gradient(#492713e8,#140908f2)}
+#quest.enroute kbd{border-color:#ffcc77;color:#fff3db}
+#signs{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 17px/1.08 grenze;--pin:#ffdf96;filter:drop-shadow(0 2px 3px #060206);will-change:transform;transition:filter .22s;min-width:45px}
+.pin:before{content:'';position:absolute;inset:-8px}
+.pin i{width:30px;height:30px;display:grid;place-items:center;transform:rotate(45deg);background:linear-gradient(120deg,#522d19,#140c07 65%,#64300c);border:1px solid var(--pin);box-shadow:0 0 0 2px #190d08,0 0 0 3px #a16b39,inset 0 0 0 2px #150d08,0 0 18px #ff9b26bb;color:var(--pin)}
+.pin svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;fill:none;transform:rotate(-45deg)}
+.pin span{display:block;color:#ffedce;text-shadow:0 1px 3px #000,0 0 3px #000;white-space:nowrap;padding:3px 12px;background:linear-gradient(90deg,#150a0400,#100803cc 13% 87%,#170c0400)}
+.pin[data-kind="side"]{--pin:#acdfd3}.pin[data-kind="side"] i{background:linear-gradient(135deg,#32615d,#051819);box-shadow:0 0 0 2px #050606,0 0 13px #60dfcd7d}
+.pin[data-kind="back"]{--pin:#ead5b8;opacity:.82;font-size:15px}
+.pin[data-kind="back"] i{width:25px;height:25px;box-shadow:0 0 0 2px #1d1011;background:#170f0cce}
+.pin:is(:hover,:focus-visible){filter:drop-shadow(0 0 9px #f98524) brightness(1.18);z-index:2;opacity:1}
+.pin.current i{animation:beacon 3s infinite ease-in-out}
+.pin.current.walking{opacity:.5}
+@keyframes beacon{50%{box-shadow:0 0 0 2px #301809,0 0 0 3px #c1924c,inset 0 0 0 2px #150d08,0 0 24px #ff9f28}}
+.clean #signs{visibility:hidden}
+#tip{z-index:1;top:22%;text-wrap:balance;max-width:95vw;white-space:normal;width:max-content}
+#finish{position:absolute;inset:0;z-index:4;background:radial-gradient(ellipse,#06030033,#080301bf);display:grid;place-items:center;animation:appear 1.1s both}
+#finish[hidden],#quest[hidden],#map[hidden],#seal-count[hidden]{display:none}
+#finish section{background:linear-gradient(#321b11ed,#120b08f2);border:1px solid #bc925c;box-shadow:0 0 40px #0009,inset 0 0 0 4px #100b07,inset 0 0 0 5px #896846;padding:26px clamp(20px,4vw,54px);text-align:center;max-width:95vw}
+#finish h2{font:700 clamp(27px,4vw,44px)/1 grenze;margin:9px 0;color:#fff0c9}
+#finish small{font:bold 11px Georgia;letter-spacing:3px;color:#ebbb76}
+#finish p{margin:10px 0 20px;color:#e2c39a}
+#finish button{padding:8px 16px;margin:4px;background:#301b10;border:1px solid #bb8f58;font-size:17px}
+#finish #explore{background:linear-gradient(#965726,#542608)}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+@media(max-width:900px),(pointer:coarse){
+ #quest{max-width:calc(100% - 320px);gap:10px;padding:9px 15px}
+ #quest kbd,#map kbd{display:none}
+ #quest strong{font-size:19px}
+ #map{font-size:15px;padding:0 11px;gap:6px}
+ .pin{font-size:16px}.pin i{width:26px;height:26px}
+}
+@media(max-width:680px),(max-height:490px){
+ #map span{display:none}#map{width:32px;padding:0;justify-content:center}
+ .brand{letter-spacing:1.15px}
+ #quest{gap:9px;max-width:95vw;padding:7px 13px}
+ #quest strong{font-size:18px}#quest small{font-size:8px;letter-spacing:1.5px}
+ #seal-count{gap:5px}#seal-count i{width:8px;height:8px}
+ .pin,.pin[data-kind="back"]{font-size:15px}
+ .pin i,.pin[data-kind="back"] i{width:23px;height:23px}.pin svg{width:18px;height:18px}
+ .pin span{padding:2px 7px}
+ #tip{font-size:18px;top:21%}
+}
+@media(max-width:500px){
+ :root{--pad:10px}
+ #sun{width:37px;height:37px}
+ h1{font-size:clamp(16px,5vw,22px)}
+ .brand{font-size:7px}
+}
+@media(max-height:490px){#actions{bottom:calc(var(--base) + 4px)}#tip{top:17%}}
+@media(prefers-reduced-motion:reduce){.pin.current i,#finish{animation:none}}
+

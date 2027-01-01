@@ -1,0 +1,79 @@
+[hidden],#actions button[hidden]{display:none!important}
+#hurt{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 53%,#c20e0a99);opacity:0}
+#vitals{display:flex;gap:9px;align-items:center;margin-top:6px;color:#ffe1b5;text-shadow:1px 1px 3px black}
+#vitals b{font:700 12px Georgia}
+.meter{background:linear-gradient(#130606,#320b07);box-shadow:0 1px 5px #0009,0 0 0 1px #170b06;border:1px solid #ba8f5a;height:10px;width:clamp(120px,12vw,186px);padding:1.4px}
+.meter i{display:block;height:100%;background:linear-gradient(#fa7950 0%,#b52212 42%,#941204);transform-origin:left;transition:transform .18s}
+#vitals.low .meter{box-shadow:0 0 12px #f32c14}
+#leader{position:absolute;top:var(--base);left:50%;transform:translateX(-50%);width:min(31vw,430px);text-align:center;pointer-events:none;text-shadow:0 1px 3px black,0 0 6px black}
+.boss-heading{font:700 25px/1.2 grenze;color:#ffe4b2;padding-bottom:5px}
+#leader .meter{width:100%;height:14px;position:relative;outline:1px solid #1e0803;border-color:#deb474}
+#leader .meter:before,#leader .meter:after{content:'';position:absolute;left:-7px;top:0;width:10px;height:10px;transform:rotate(45deg);background:radial-gradient(#f75014,#8b1805 45%,#260804);border:1px solid #fed9a0;box-shadow:0 0 0 2px #361304}
+#leader .meter:after{left:auto;right:-7px}
+#leader .phase{display:flex;justify-content:space-between;align-items:center;color:#f5cf9b;letter-spacing:1px;font:700 11px Georgia;margin-top:5px}
+#leader .phase strong{font:700 17px grenze;letter-spacing:.3px;color:#ffefda}
+#actions{gap:10px}
+#actions #drink,#actions #guard{height:56px;width:56px}
+#actions #lantern{height:49px;width:49px}
+#actions button:disabled img{filter:grayscale(1) brightness(.53)}
+#actions button:disabled{cursor:default}
+#actions b{position:absolute;display:block;font:700 26px grenze;text-shadow:0 1px 4px black}
+#actions #potions{right:-2px;top:-4px;border:1px solid #cc9d5a;border-radius:50%;background:#29100e;color:#fff1bb;font:700 12px/18px Georgia;width:20px;height:20px}
+#actions button.guarding{border-color:#88d4ff;box-shadow:0 0 16px #5fcef9,inset 0 0 12px #468bce}
+#actions button.fighting{box-shadow:0 0 13px #ed7a23,inset 0 0 13px #ed7a23}
+#actions #lantern.warm{box-shadow:0 0 21px #ffae22,inset 0 0 15px #f69f12;border-color:#ffdda3;animation:lanternPulse 1.1s infinite alternate}
+@keyframes lanternPulse{to{filter:brightness(1.78)}}
+#actions #lantern.warm img{filter:drop-shadow(0 0 9px #ffe857)}
+#quest.warm{border-color:#ffdd97;box-shadow:0 0 13px #ff892c}
+#quest #objective{min-width:134px}
+#finish section,#loss section{max-width:min(460px,93vw);max-height:94vh;overflow:auto;touch-action:pan-y}
+#finish .how,#loss .how{font-size:17px;line-height:1.25;color:#ffda98}
+#finish section{padding:26px 22px}
+#loss{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#15050277,#080100e6);z-index:4}
+#loss section{text-align:center;border:1px solid #ac814e;box-shadow:inset 0 0 0 4px #1c0c05,inset 0 0 0 5px #553c28;padding:30px;background:linear-gradient(#2b1009f2,#110805f2)}
+#loss small,#loot small{color:#edbd73;letter-spacing:2px;font:700 10px Georgia}
+#loss h2{font:700 37px/1 grenze;margin:9px 0}
+#loss p{margin:10px 0}
+#loss button{padding:9px 25px;border:1px solid #d79a50;background:linear-gradient(#844522,#432113);margin-top:8px}
+#loot{position:absolute;left:50%;top:26%;transform:translateX(-50%);border:1px solid #a2723a;padding:10px 20px;background:linear-gradient(#301b0fee,#110a05ee);box-shadow:0 5px 17px #0008,inset 0 0 0 3px #130805;display:flex;align-items:center;gap:12px;min-width:274px;max-width:90vw;pointer-events:none;animation:appear .32s ease}
+#loot img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 6px #a65b23)}
+#loot strong,#loot span{display:block}#loot strong{font:700 24px/1 grenze;margin:3px 0}#loot span{font-size:16px;color:#ecc99c}
+@media(max-width:1100px){#leader{top:calc(var(--base) + 7px);width:26vw}.boss-heading{font-size:21px}
+ #actions{gap:8px}#actions #drink,#actions #guard,#actions #lantern{width:46px;height:46px}}
+@media(max-width:995px){
+ #leader{top:100px;width:min(45vw,320px)}#tip{top:31%}#leader .meter{height:11px}
+ #quest{max-width:95vw}#actions{gap:8px}#actions #sword{width:59px;height:59px}
+ #quest strong{font-size:18px}#quest #objective{min-width:0}
+ .boss-heading{font-size:20px}#leader .phase{margin-top:2px}
+}
+@media(max-width:800px){#actions{right:13px;bottom:calc(88px + env(safe-area-inset-bottom))}}
+@media(max-width:680px),(max-height:490px){
+ #leader{top:78px;width:min(72vw,295px)}
+ #leader .phase{font-size:9px}#leader .phase strong{font-size:15px}
+ #vitals b{font-size:10px}#vitals{gap:5px;margin-top:3px}#vitals .meter{height:8px;width:clamp(82px,23vw,113px)}
+ #actions{display:grid;grid-template-columns:auto auto;justify-items:center;align-items:center;gap:10px}
+ #actions #drink,#actions #guard,#actions #lantern{width:43px;height:43px}
+ .boss-heading{font-size:19px}#loot{padding:9px 12px}
+ #tip{top:27%}
+}
+@media(max-height:490px) and (min-width:560px){
+ #leader{width:31vw;top:13px}#leader .boss-heading{font-size:16px}
+ #actions{bottom:var(--base);right:14px;gap:7px}
+ #tip{top:25%}#vitals .meter{width:91px}
+ #actions #sword{width:50px;height:50px}
+ #actions #drink,#actions #guard,#actions #lantern{width:39px;height:39px}
+ #finish section,#loss section{padding:14px}#finish p,#loss p{margin:6px 0}
+}
+@media(max-width:550px){#quest small{letter-spacing:1px}#loot{width:90vw}}
+@media(prefers-reduced-motion:reduce){#actions #lantern.warm{animation:none}}
+#adventurer{margin-top:3px;color:#ffe1b4;letter-spacing:.4px;font-size:16px;text-shadow:1px 1px 2px black}
+#leave{position:absolute;z-index:6;top:calc(var(--base) + 62px);right:var(--pad);padding:5px 12px;display:flex;align-items:center;gap:6px;color:#ffdfae;background:#160d09cf;border:1px solid #a77f53;border-radius:20px}
+#leave svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.clean #leave{display:none}
+@media(max-width:680px),(max-height:490px){
+ #leave{top:57px;padding:4px 9px;font-size:15px}
+ #adventurer{font-size:12px;margin-top:1px}
+}
+@media(max-width:410px){#sun{display:none}header h1{font-size:20px}.brand{letter-spacing:1px}}
+@media(max-width:360px){aside{gap:3px;right:7px}header{left:8px}header h1{font-size:18px}.brand{letter-spacing:.45px}}
+

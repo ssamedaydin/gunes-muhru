@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ARKHAZAR — Zindanlar</title>
+<link rel="icon" href="ui/simge-192.png">
+<link rel="stylesheet" href="dungeon.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="combat.css">
+</head>
+<body>
+<main id="game" aria-label="Cehennem Zindanı">
+<canvas id="world"></canvas><canvas id="actors"></canvas>
+<div id="shade"></div>
+<div id="hurt"></div>
+<div id="leader" class="hud" hidden><div class="boss-heading"><span id="boss-name"></span></div>
+<div class="meter"><i id="boss-life"></i></div>
+<div class="phase"><span id="boss-phase"></span><strong id="boss-ability"></strong></div></div>
+<header class="hud">
+<svg id="sun" viewBox="0 0 100 100" aria-hidden="true">
+<defs><linearGradient id="brass" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#ffe2a2"/><stop offset=".4" stop-color="#ac7032"/><stop offset=".68" stop-color="#ffe3a2"/><stop offset="1" stop-color="#845a31"/></linearGradient><radialGradient id="fire"><stop stop-color="#ffe895"/><stop offset=".5" stop-color="#e97313"/><stop offset="1" stop-color="#662107"/></radialGradient><g id="ray"><path d="M45 24L50 3 55 24 50 32Z" fill="url(#brass)"/><path d="M50 6V28L54 24Z" fill="#593213"/><path d="M46 17L50 12 54 17" fill="none" stroke="#ffe5ae"/></g><g id="rays"><use href="#ray"/><use href="#ray" transform="rotate(22.5 50 50)"/><use href="#ray" transform="rotate(45 50 50)"/><use href="#ray" transform="rotate(67.5 50 50)"/></g></defs>
+<circle cx="50" cy="50" r="39" fill="#100b0a" stroke="url(#brass)" stroke-width="1.6"/><circle cx="50" cy="50" r="36" fill="none" stroke="#dca86a" stroke-dasharray="1 2.54" stroke-width="3"/><use href="#rays"/><use href="#rays" transform="rotate(90 50 50)"/><use href="#rays" transform="rotate(180 50 50)"/><use href="#rays" transform="rotate(270 50 50)"/>
+<circle cx="50" cy="50" r="24" fill="#1b100c" stroke="url(#brass)" stroke-width="3"/><path d="M50 27L67 50 50 73 33 50Z" fill="url(#brass)"/><path d="M50 32L63 50 50 68 37 50Z" fill="url(#fire)"/><path d="M50 32V50H37Z" fill="#ffefc0" opacity=".6"/></svg>
+<div><div class="brand"><strong id="dungeon">CEHENNEM ZİNDANI</strong> <span></span> <b id="number">I / IX</b></div><h1 id="title">Cehennem Mahzenleri</h1><div id="vitals" hidden><div class="meter"><i id="life"></i></div><b id="hp"></b></div></div>
+</header>
+<div id="signs" class="hud"></div>
+<aside>
+<button class="round hud" id="map" title="Zindan haritası (M)" aria-label="Harita"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Harita</span><kbd>M</kbd></button>
+<button title="Sesi aç (V)" aria-label="Sesi aç" id="sound" class="round hud"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="waves" d="M17 10l5 5m0-5l-5 5"/></svg></button>
+<button title="Arayüzü gizle (H)" aria-label="Arayüzü gizle" id="hide" class="round"><svg viewBox="0 0 24 24"><path d="M1 12Q12-4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.7"/><path class="slash" d="M3 3l18 18"/></svg></button>
+<button title="Tam ekran" aria-label="Tam ekran" class="round hud" id="full"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+</aside>
+<button id="leave" title="Zindanlara dön (Esc)" aria-label="Zindandan çık ve listeye dön"><svg viewBox="0 0 24 24"><path d="M11 3H4v18h7M8 12h13m-5-5 5 5-5 5"/></svg>Çık</button>
+<div id="tip" role="status"></div>
+<div class="hud help"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Yürü</div><div><svg viewBox="0 0 20 25"><rect x="3" y="2" width="14" height="21" rx="7"/><path d="M10 6v4"/></svg>Yere tıkla ve ilerle</div></div>
+<button class="hud" id="quest" title="Hedefe yürü ve etkileşime geç (E)">
+ <div id="seal-count"><i></i><i></i><i></i></div>
+ <div><small id="kind"></small><strong id="objective"></strong></div><kbd>E</kbd>
+</button>
+<div id="finish" role="dialog" aria-modal="true" aria-labelledby="ending" hidden><section>
+<small>ARKHAZAR</small><h2 id="ending">Cehennem mühürlendi</h2>
+<p id="tally"></p>
+<p class="how">Fenerin artık gizli izleri hissediyor. Eski odaları yeniden dolaş. Fener parladığında çevreni ara.</p><button id="explore">Keşfetmeye devam et</button><button id="chart">Haritayı aç</button>
+</section></div>
+<div id="loss" hidden role="dialog" aria-modal="true" aria-labelledby="dead"><section><small>ARKHAZAR</small><h2 id="dead">Yenildin</h2><p>Önceki odalardaki ilerlemen korundu.</p><p class="how">Kırmızı alanın dışına çık veya darbe gelmeden kalkanını aç.</p><button id="retry">Odayı tekrar dene</button></section></div>
+<div id="loot" hidden class="hud" role="status"><img alt=""><div><small></small><strong></strong><span></span></div></div>
+<div id="actions" class="hud">
+<button id="drink" title="Can iksiri (R)" aria-label="Can iksiri" hidden><img src="ui/can-iksiri.webp" alt=""><b id="potions"></b><kbd>R</kbd></button>
+<button id="guard" title="Güneş kalkanı · Yakındaki düşmanlara vur ve 1,8 saniye korun (Q)" aria-label="Güneş kalkanı" hidden><img src="ui/gunes-kalkani.webp" alt=""><b id="countdown"></b><kbd>Q</kbd></button>
+<button id="lantern" title="Feneri aç veya kapat (F)" aria-label="Fener" aria-pressed="true"><img src="ui/fener_fener.webp" alt=""><kbd>F</kbd></button>
+<button id="sword" title="Kılıç savur (Boşluk)" aria-label="Kılıç savur"><img src="ui/esyalar_safak-kilici.webp" alt=""><kbd>Boşluk</kbd></button>
+</div>
+<div id="joystick"><i></i></div>
+<div id="veil"><div><span>ARKHAZAR</span><p>Zindan yükleniyor…</p></div></div>
+</main>
+<script type="module" src="dungeon.js"></script>
+</body></html>
